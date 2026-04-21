@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Full Stack Intro</title>
+</head>
+<body>
+    <h1>Full Stack Lab</h1>
+    <button onclick="getMessage()">Fetch Message from Server</button>
+    <p id="response"></p>
+
+    <hr>
+    
+    <input type="text" id="itemName" placeholder="Enter item name">
+    <button onclick="saveToDB()">Save to MongoDB</button>
+    <p id="dbStatus"></p>
+
+    <script>
+        async function getMessage() {
+            const res = await fetch('http://localhost:5000/api/message');
+            const data = await res.json();
+            document.getElementById('response').innerText = data.message;
+        }
+
+        async function saveToDB() {
+            const name = document.getElementById('itemName').value;
+            const res = await fetch('http://localhost:5000/api/items', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name })
+            });
+            const data = await res.json();
+            document.getElementById('dbStatus').innerText = data.status;
+        }
+    </script>
+</body>
+</html>
